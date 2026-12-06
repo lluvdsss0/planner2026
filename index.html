@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>План до сессии • 5–26 декабря</title>
+  <meta name="theme-color" content="#111113" />
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --bg-elevated: #17171b;
+      --bg-card: #1d1d22;
+      --bg-hover: #26262d;
+      --border: #2c2c35;
+      --border-strong: #3c3c48;
+      --text: #f4f4f6;
+      --text-muted: #a1a1aa;
+      --text-dim: #71717a;
+      --accent: #c8ff2e;
+      --accent-text: #0f1108;
+      --accent-soft: rgba(200, 255, 46, 0.13);
+      --accent-border: rgba(200, 255, 46, 0.35);
+      --purple: #8b5cf6;
+      --purple-soft: rgba(139, 92, 246, 0.16);
+      --purple-border: rgba(139, 92, 246, 0.4);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --amber-border: rgba(245, 158, 11, 0.4);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --pink: #f472b6;
+      --pink-soft: rgba(244, 114, 182, 0.15);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.15);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --green-border: rgba(52, 211, 153, 0.36);
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f6f3;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-hover: #f1f1ed;
+      --border: #e4e4df;
+      --border-strong: #d4d4cd;
+      --text: #16161a;
+      --text-muted: #52525b;
+      --text-dim: #71717a;
+      --accent: #18181b;
+      --accent-text: #c8ff2e;
+      --accent-soft: rgba(132, 204, 22, 0.16);
+      --accent-border: rgba(101, 163, 13, 0.45);
+      --purple: #6d28d9;
+      --purple-soft: rgba(109, 40, 217, 0.10);
+      --purple-border: rgba(109, 40, 217, 0.3);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --amber-border: rgba(217, 119, 6, 0.35);
+      --blue: #0284c7;
+      --blue-soft: rgba(2, 132, 199, 0.11);
+      --pink: #db2777;
+      --pink-soft: rgba(219, 39, 119, 0.10);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.10);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.11);
+      --green-border: rgba(5, 150, 105, 0.35);
+      --shadow: 0 6px 24px rgba(0,0,0,0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    .app {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 18px 16px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+    .save-pill.warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+    .btn-accent {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+    .btn-accent:hover { filter: brightness(0.95); }
+    .btn-danger {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: rgba(248,113,113,0.35);
+    }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+
+    /* Summary Strip */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 5px;
+    }
+    .progress-track {
+      height: 7px;
+      background: var(--bg-hover);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    [data-theme="light"] .progress-fill { background: #65a30d; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 18px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Schedule Grid */
+    .schedule-wrap {
+      overflow-x: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+    .timetable {
+      display: grid;
+      grid-template-columns: 56px repeat(7, minmax(138px, 1fr));
+      gap: 8px;
+      min-width: 1040px;
+    }
+    .tt-head {
+      text-align: center;
+      padding: 8px 6px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tt-head:hover { border-color: var(--border-strong); }
+    .tt-head.selected {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 1px var(--accent-border) inset;
+    }
+    .tt-head .dow { font-weight: 800; font-size: 14px; }
+    .tt-head .mode {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .mode-deep { background: var(--green-soft); color: var(--green); }
+    .mode-half { background: var(--blue-soft); color: var(--blue); }
+    .mode-survive { background: var(--amber-soft); color: var(--amber); }
+
+    .tt-body {
+      display: contents;
+    }
+    .time-axis {
+      position: relative;
+      height: 600px; /* 08:00 to 23:00 = 15 hours * 40px */
+    }
+    .time-mark {
+      position: absolute;
+      left: 0;
+      right: 4px;
+      font-size: 11px;
+      color: var(--text-dim);
+      text-align: right;
+      transform: translateY(-7px);
+      font-variant-numeric: tabular-nums;
+    }
+    .day-col {
+      position: relative;
+      height: 600px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 39px,
+        rgba(128,128,140,0.12) 39px,
+        rgba(128,128,140,0.12) 40px
+      );
+    }
+    .slot {
+      position: absolute;
+      left: 5px;
+      right: 5px;
+      border-radius: 8px;
+      padding: 5px 7px;
+      font-size: 11.5px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      line-height: 1.22;
+      border: 1px solid transparent;
+    }
+    .slot strong { font-size: 11.5px; font-weight: 700; }
+    .slot span { font-size: 10.5px; opacity: 0.88; }
+    .slot-class {
+      background: var(--purple-soft);
+      border-color: var(--purple-border);
+      color: var(--text);
+    }
+    .slot-gym {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--text);
+    }
+    .slot-free {
+      background: var(--green-soft);
+      border: 1px dashed var(--green-border);
+      color: var(--text);
+    }
+    .slot-light {
+      background: var(--blue-soft);
+      border: 1px dashed rgba(56,189,248,0.45);
+      color: var(--text);
+    }
+    .slot-lang {
+      background: var(--pink-soft);
+      border-color: rgba(244,114,182,0.38);
+      color: var(--text);
+    }
+
+    /* Quick Date Picker inside Schedule Tab */
+    .quick-date-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .date-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+    .date-chip {
+      flex-shrink: 0;
+      min-width: 58px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .date-chip:hover { border-color: var(--border-strong); }
+    .date-chip.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+    .date-chip.has-ddl { border-color: var(--red); }
+    .date-chip .dc-num { font-size: 14px; font-weight: 800; }
+    .date-chip .dc-dow { font-size: 11px; opacity: 0.8; }
+
+    /* Filters */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+
+    /* Day Cards */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .day-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .day-card.today {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 1px var(--accent-border);
+    }
+    .day-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .day-title {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .badge-today { background: var(--accent); color: var(--accent-text); }
+    .badge-ddl { background: var(--red-soft); color: var(--red); border: 1px solid rgba(248,113,113,0.35); }
+    .badge-window { background: var(--green-soft); color: var(--green); }
+    .badge-busy { background: var(--purple-soft); color: var(--purple); }
+
+    .day-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Habit Row */
+    .habits-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .habit-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .habit-chip.done {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--text);
+    }
+
+    /* Checklist */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .task-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: background 0.15s ease;
+    }
+    .task-row:hover { background: var(--bg-hover); }
+    .task-row.done { opacity: 0.58; }
+    .task-row.done .task-text { text-decoration: line-through; }
+    .chk {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .task-body { flex: 1; min-width: 0; }
+    .task-text { font-size: 13.2px; word-break: break-word; }
+    .task-meta {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: var(--bg-hover);
+      color: var(--text-muted);
+    }
+    .tag-app { background: var(--accent-soft); color: var(--green); }
+    .tag-brand { background: var(--purple-soft); color: var(--purple); }
+    .tag-mkt { background: var(--amber-soft); color: var(--amber); }
+    .tag-land { background: var(--blue-soft); color: var(--blue); }
+    .tag-synth { background: var(--pink-soft); color: var(--pink); }
+    .tag-art { background: var(--bg-hover); color: var(--text-muted); }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-size: 15px;
+      padding: 0 4px;
+      line-height: 1;
+    }
+    .del-btn:hover { color: var(--red); }
+
+    .add-task-row {
+      display: flex;
+      gap: 6px;
+    }
+    .input {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 13px;
+    }
+    .input:focus { outline: none; border-color: var(--accent-border); }
+
+    .note-box {
+      width: 100%;
+      min-height: 46px;
+      resize: vertical;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 12.5px;
+      color: var(--text);
+    }
+    .note-box:focus { outline: none; border-color: var(--accent-border); }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 16px;
+    }
+    .project-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .project-card.priority-1 {
+      border-color: var(--accent-border);
+    }
+    .proj-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .proj-head h2 { font-size: 16px; font-weight: 800; }
+    .proj-desc { font-size: 12.5px; color: var(--text-muted); }
+
+    /* Custdev Counter */
+    .custdev-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .custdev-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .dots-20 {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+    .dot-btn {
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .dot-btn.filled {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+
+    /* Backlog & Sync Tab */
+    .backlog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .num-tile {
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .num-tile.done {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+
+    .sync-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sync-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 820px) {
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+      .days-grid, .projects-grid, .backlog-grid { grid-template-columns: 1fr; }
+      .app { padding: 12px 10px 56px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-dot">26</div>
+        <div>
+          <h1>План до сессии • 5–26 декабря</h1>
+          <p>Приложение (приоритет #1) → Фирстиль + Маркетинг → Лендинг → Веб-синтезатор</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="savePill" class="save-pill">● Сохранено</span>
+        <button class="btn btn-sm" id="themeBtn" type="button">☀️ Светлая</button>
+        <button class="btn btn-sm" id="exportQuickBtn" type="button">⬇ Бэкап</button>
+      </div>
+    </header>
+
+    <section class="summary-grid" id="summaryGrid"></section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="schedule" type="button">🗓 Расписание и свободные окна</button>
+      <button class="tab-btn" data-tab="days" type="button">✅ План по дням (5–26 дек)</button>
+      <button class="tab-btn" data-tab="projects" type="button">🎯 7 проектов и чек-листы</button>
+      <button class="tab-btn" data-tab="backlog" type="button">📚 Лекции, презы и перенос</button>
+    </nav>
+
+    <!-- TAB 1: SCHEDULE -->
+    <section id="view-schedule" class="view active">
+      <div class="legend">
+        <span class="legend-item"><i class="swatch" style="background:var(--purple)"></i> Пары</span>
+        <span class="legend-item"><i class="swatch" style="background:var(--amber)"></i> Зал</span>
+        <span class="legend-item"><i class="swatch" style="background:var(--green)"></i> Свободное окно (глубокая работа)</span>
+        <span class="legend-item"><i class="swatch" style="background:var(--blue)"></i> Окно под рутину / кастдевы</span>
+        <span class="legend-item"><i class="swatch" style="background:var(--pink)"></i> Языки (40 мин Кит + 40 мин Англ)</span>
+      </div>
+
+      <div class="schedule-wrap">
+        <div class="timetable" id="timetable"></div>
+      </div>
+
+      <div class="quick-date-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h2 style="font-size:16px;font-weight:800;">Задачи на выбранный день</h2>
+          <span style="font-size:12px;color:var(--text-muted);">Нажми на дату ниже — отмечай задачи прямо здесь</span>
+        </div>
+        <div class="date-strip" id="dateStrip"></div>
+        <div id="selectedDayCard"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DAYS -->
+    <section id="view-days" class="view">
+      <div class="filter-bar" id="dayFilters"></div>
+      <div class="days-grid" id="daysGrid"></div>
+    </section>
+
+    <!-- TAB 3: PROJECTS -->
+    <section id="view-projects" class="view">
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <!-- TAB 4: BACKLOG & SYNC -->
+    <section id="view-backlog" class="view">
+      <div class="backlog-grid" id="backlogGrid"></div>
+      <div class="sync-card">
+        <h2 style="font-size:16px;font-weight:800;">💾 Сохранение, бэкап и перенос между телефоном и компом</h2>
+        <p style="font-size:13px;color:var(--text-muted);">
+          Этот сайт хранит весь твой прогресс сразу в двух хранилищах браузера (<strong>localStorage + IndexedDB</strong>), поэтому при обновлении страницы и перезапуске браузера ничего не пропадает.
+          Если хочешь перенести прогресс с ноутбука на телефон (или сделать резервную копию), используй кнопки ниже:
+        </p>
+        <div class="sync-actions">
+          <button class="btn btn-accent" id="exportJsonBtn" type="button">⬇ Скачать файл бэкапа (.json)</button>
+          <label class="btn" style="cursor:pointer;">
+            ⬆ Загрузить файл (.json)
+            <input type="file" id="importJsonInput" accept=".json,application/json" hidden />
+          </label>
+          <button class="btn" id="copyCodeBtn" type="button">📋 Скопировать код прогресса</button>
+          <button class="btn" id="pasteCodeBtn" type="button">📥 Вставить код прогресса</button>
+          <button class="btn btn-danger" id="resetBtn" type="button">🗑 Сбросить всё</button>
+        </div>
+        <textarea id="syncTextArea" class="note-box" placeholder="Здесь появится код прогресса для копирования или вставь сюда код с другого устройства и нажми «Вставить код прогресса»..." style="min-height:66px;font-family:monospace;font-size:11.5px;"></textarea>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'kriska_study_planner_standalone_v3';
+      const DB_NAME = 'KriskaStudyPlannerDB_v3';
+      const STORE_NAME = 'planner_state';
+      const TODAY_ID = '2026-12-06'; // Можно автоматически определять, если дата внутри 5–26 дек
+
+      function getCurrentDateId() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        const iso = `${y}-${m}-${d}`;
+        if (iso >= '2026-12-05' && iso <= '2026-12-26') return iso;
+        return TODAY_ID;
+      }
+
+      const ACTIVE_TODAY = getCurrentDateId();
+
+      // Weekly schedule definition (hours in decimal, axis 8.0 to 23.0)
+      const WEEK_SCHEDULE = [
+        {
+          dow: 0, label: 'Пн', mode: 'half', modeText: '⚡ Полудень', freeSummary: '12:30–22:00 (9.5 ч)',
+          slots: [
+            { start: 9.0, end: 9.75, type: 'lang', title: '🇨🇳 Китайский', sub: '09:00–09:45' },
+            { start: 10.5, end: 12.0, type: 'class', title: 'Пары', sub: '10:30–12:00' },
+            { start: 12.5, end: 21.0, type: 'free', title: 'Свободное окно', sub: '12:30–21:00 • проекты' },
+            { start: 21.25, end: 22.0, type: 'lang', title: '🇬🇧 Английский', sub: '40 мин вечером' }
+          ]
+        },
+        {
+          dow: 1, label: 'Вт', mode: 'survive', modeText: '🛡 Выживание', freeSummary: '13:30–17:15 (рутина)',
+          slots: [
+            { start: 8.5, end: 10.5, type: 'gym', title: '🏋️ Зал', sub: '08:30–10:30' },
+            { start: 10.5, end: 13.33, type: 'class', title: 'Пары', sub: '10:30–13:20' },
+            { start: 13.5, end: 17.25, type: 'light', title: 'Окно между парами', sub: '13:30–17:15 • кастдевы/языки' },
+            { start: 17.67, end: 20.5, type: 'class', title: 'Пары', sub: '17:40–20:30' },
+            { start: 21.0, end: 22.0, type: 'lang', title: '🇬🇧 + 🇨🇳 Языки', sub: 'по 40 мин в день' }
+          ]
+        },
+        {
+          dow: 2, label: 'Ср', mode: 'deep', modeText: '🔥 Глубокий', freeSummary: '11:00–22:00 (11 ч)',
+          slots: [
+            { start: 8.5, end: 10.5, type: 'gym', title: '🏋️ Зал', sub: '08:30–10:30' },
+            { start: 10.5, end: 11.17, type: 'lang', title: '🇨🇳 Китайский', sub: '40 мин утром' },
+            { start: 11.25, end: 21.0, type: 'free', title: 'Свободное окно', sub: '11:15–21:00 • глубокая работа' },
+            { start: 21.25, end: 22.0, type: 'lang', title: '🇬🇧 Английский', sub: '40 мин вечером' }
+          ]
+        },
+        {
+          dow: 3, label: 'Чт', mode: 'survive', modeText: '🛡 Выживание', freeSummary: '09:30–11:30 (2 ч)',
+          slots: [
+            { start: 8.5, end: 9.25, type: 'lang', title: '🇨🇳 Китайский', sub: '40 мин утром' },
+            { start: 9.5, end: 11.5, type: 'light', title: 'Утреннее окно', sub: '09:30–11:30 • тексты/анализ' },
+            { start: 12.0, end: 20.5, type: 'class', title: 'Пары (весь день)', sub: '12:00–20:30' },
+            { start: 21.0, end: 21.75, type: 'lang', title: '🇬🇧 Английский', sub: 'в дороге / вечером' }
+          ]
+        },
+        {
+          dow: 4, label: 'Пт', mode: 'half', modeText: '⚡ Полудень', freeSummary: '11:00–14:45 + 18:30–22:00',
+          slots: [
+            { start: 8.5, end: 10.5, type: 'gym', title: '🏋️ Зал', sub: '08:30–10:30' },
+            { start: 10.5, end: 11.17, type: 'lang', title: '🇨🇳 Китайский', sub: '40 мин' },
+            { start: 11.25, end: 14.8, type: 'free', title: 'Окно 1 (проекты)', sub: '11:15–14:45 • 3.5 ч' },
+            { start: 15.33, end: 18.0, type: 'class', title: 'Пары', sub: '15:20–18:00' },
+            { start: 18.5, end: 21.25, type: 'free', title: 'Окно 2 (проекты)', sub: '18:30–21:15' },
+            { start: 21.33, end: 22.0, type: 'lang', title: '🇬🇧 Английский', sub: '40 мин' }
+          ]
+        },
+        {
+          dow: 5, label: 'Сб', mode: 'deep', modeText: '🔥 Глубокий', freeSummary: '11:30–22:00 (10.5 ч)',
+          slots: [
+            { start: 9.0, end: 11.0, type: 'gym', title: '🏋️ Зал', sub: '09:00–11:00' },
+            { start: 11.1, end: 11.75, type: 'lang', title: '🇨🇳 Китайский', sub: '40 мин' },
+            { start: 11.85, end: 21.0, type: 'free', title: 'Свободное окно', sub: '11:50–21:00 • глубокая работа' },
+            { start: 21.25, end: 22.0, type: 'lang', title: '🇬🇧 Английский', sub: '40 мин' }
+          ]
+        },
+        {
+          dow: 6, label: 'Вс', mode: 'deep', modeText: '🔥 Глубокий', freeSummary: '10:00–22:00 (12 ч)',
+          slots: [
+            { start: 9.25, end: 10.0, type: 'lang', title: '🇨🇳 Китайский', sub: '40 мин утром' },
+            { start: 10.25, end: 21.0, type: 'free', title: 'Свободное окно', sub: '10:15–21:00 • глубокая работа' },
+            { start: 21.25, end: 22.0, type: 'lang', title: '🇬🇧 Английский', sub: '40 мин вечером' }
+          ]
+        }
+      ];
+
+      const DEFAULT_DAYS = [
+        {
+          id: '2026-12-05', dateLabel: '5 дек', dow: 'Сб', dowIdx: 5, stage: 1, gymDay: true,
+          busy: 'Зал 9:00–11:00', free: '11:30–22:00',
+          tasks: [
+            { id: 'd05-1', text: 'Фиксация визуала приложения (темный графит + лайм, 1 шрифт, мини UI-кит)', tag: 'app', tagLabel: 'Приложение' },
+            { id: 'd05-2', text: 'Собрать 1–2 ключевых экрана MVP в Figma в чистовом визуале', tag: 'app', tagLabel: 'Приложение' },
+            { id: 'd05-3', text: 'Провести 2 кастдева (фон)', tag: 'mkt', tagLabel: 'Маркетинг' },
+            { id: 'd05-4', text: 'Накидать структуру эссе по истории искусств (фон, 30–40 мин)', tag: 'art', tagLabel: 'История искусств' }
+          ]
+        },
+        {
+          id: '2026-12-06', dateLabel: '6 дек', dow: 'Вс', dowIdx: 6, stage: 1, gymDay: false,
+          busy: 'Свободный день', free: '10:00–22:00',
+          tasks: [
+            { id: 'd06-1', text: 'Дособрать 5–6 экранов MVP в Figma (вход, лента статей, читалка, мини-игра, уведомления) + пустые состояния', tag: 'app', tagLabel: 'Приложение' },
+            { id: 'd06-2', text: 'Развернуть Next.js + Tailwind + Shadcn с твоими цветами/токенами из Figma', tag: 'app', tagLabel: 'Приложение' },
+            { id: 'd06-3', text: 'Подключить Supabase Auth («вечный» вход через cookies/middleware) и таблицы статей', tag: 'app', tagLabel: 'Приложение' },
+            { id: 'd06-4', text: 'Черновик эссе по истории искусств (1 час вечером) + 2 кастдева', tag: 'art', tagLabel: 'Фон' }
+          ]
+        },
+        {
+          id: '2026-12-07', dateLabel: '7 дек', dow: 'Пн', dowIdx: 0, stage: 1, gymDay: false, ddl: 'Эссе (фон)',
+          busy: 'Пары 10:30–12:00', free: '12:30–22:00',
+          tasks: [
+            { id: 'd07-1', text: 'Код MVP: сохранение статей в профиле пользователя + вывод списка', tag: 'app', tagLabel: 'Приложение' },
+            { id: 'd07-2', text: 'Код MVP: логика фиксации ошибок пользователя и фоновая генерация мини-игр по ошибкам (Gemini API)', tag: 'app', tagLabel: 'Приложение' },
+            { id: 'd07-3', text: 'Дописать, вычитать и сдать эссе по истории искусств', tag: 'art', tagLabel: 'ДДЛ (фон)' },
+            { id: 'd07-4', text: 'Провести 2 кастдева', tag: 'mkt', tagLabel: 'Маркетинг' }
+          ]
+        },
+        {
+          id: '2026-12-08', dateLabel: '8 дек', dow: 'Вт', dowIdx: 1, stage: 1, gymDay: true,
+          busy: 'Зал + пары до 20:30', free: 'Окно 13:30–17:15 (рутина)',
+          tasks: [
+            { id: 'd08-1', text: 'В окнах между парами зафиксировать список фич и сценариев для прототипа обновлений v2.0 в Figma', tag: 'app', tagLabel: 'Приложение' },
+            { id: 'd08-2', text: 'Провести 2 кастдева + прогнать аудио через авторасшифровку', tag: 'mkt', tagLabel: 'Маркетинг' }
+          ]
+        },
+        {
+          id: '2026-12-09', dateLabel: '9 дек', dow: 'Ср', dowIdx: 2, stage: 1, gymDay: true,
+          busy: 'Зал 8:30–10:30', free: '11:00–22:00',
+          tasks: [
+            { id: 'd09-1', text: 'Код MVP: умный блок «Пора повторить» + пересборка квиза на основе старых ошибок', tag: 'app', tagLabel: 'Приложение' },
+            { id: 'd09-2', text: 'Код MVP: PWA-манифест + уведомления (Web Push / напоминания пройти мини-игру)', tag: 'app', tagLabel: 'Приложение' },
+            { id: 'd09-3', text: 'Деплой на Vercel, проверка мобильной верстки и «вечного» входа с телефона', tag: 'app', tagLabel: 'Приложение' },
+            { id: 'd09-4', text: 'Провести 2 кастдева', tag: 'mkt', tagLabel: 'Маркетинг' }
+          ]
+        },
+        {
+          id: '2026-12-10', dateLabel: '10 дек', dow: 'Чт', dowIdx: 3, stage: 1, gymDay: false,
+          busy: 'Пары 12:00–20:30', free: 'Утро 9:30–11:30',
+          tasks: [
+            { id: 'd10-1', text: 'Утро (9:30–11:30): собрать тезисы, источники и структуру статьи по истории искусств', tag: 'art', tagLabel: 'История искусств' },
+            { id: 'd10-2', text: 'В перерывах между парами провести 2 кастдева', tag: 'mkt', tagLabel: 'Маркетинг' }
+          ]
+        },
+        {
+          id: '2026-12-11', dateLabel: '11 дек', dow: 'Пт', dowIdx: 4, stage: 1, gymDay: true,
+          busy: 'Зал + пары 15:20–18:00', free: '11:00–14:45 + 18:30–22:00',
+          tasks: [
+            { id: 'd11-1', text: 'Прототип обновлений v2.0 в Figma: спроектировать новые разделы и расширенные игровые режимы в стиле MVP', tag: 'app', tagLabel: 'Приложение' },
+            { id: 'd11-2', text: 'Написать черновик половины статьи по истории искусств (фон)', tag: 'art', tagLabel: 'История искусств' },
+            { id: 'd11-3', text: 'Провести 2 кастдева', tag: 'mkt', tagLabel: 'Маркетинг' }
+          ]
+        },
+        {
+          id: '2026-12-12', dateLabel: '12 дек', dow: 'Сб', dowIdx: 5, stage: 1, gymDay: true, ddl: 'Статья (фон)',
+          busy: 'Зал 9:00–11:00', free: '11:30–22:00',
+          tasks: [
+            { id: 'd12-1', text: 'Прототип обновлений v2.0 в Figma: закончить все экраны и связать кликабельные переходы/состояния', tag: 'app', tagLabel: 'Приложение' },
+            { id: 'd12-2', text: 'Дописать, вычитать и сдать статью по истории искусств', tag: 'art', tagLabel: 'ДДЛ (фон)' }
+          ]
+        },
+        {
+          id: '2026-12-13', dateLabel: '13 дек', dow: 'Вс', dowIdx: 6, stage: 1, gymDay: false,
+          busy: 'Свободный день', free: '10:00–22:00',
+          tasks: [
+            { id: 'd13-1', text: 'Финальная дошлифовка интерактивного прототипа в Figma', tag: 'app', tagLabel: 'Приложение' },
+            { id: 'd13-2', text: 'Живой тест мобильного MVP на 2–3 реальных пользователях, записать все баги и шероховатости', tag: 'app', tagLabel: 'Приложение' },
+            { id: 'd13-3', text: 'Закрыть оставшиеся кастдевы (выйти на 20/20!)', tag: 'mkt', tagLabel: 'Маркетинг' }
+          ]
+        },
+        {
+          id: '2026-12-14', dateLabel: '14 дек', dow: 'Пн', dowIdx: 0, stage: 1, gymDay: false,
+          busy: 'Пары 10:30–12:00', free: '12:30–22:00',
+          tasks: [
+            { id: 'd14-1', text: 'Починить баги и UX-шероховатости MVP по итогам тестов на реальных пользователях', tag: 'app', tagLabel: 'Приложение' },
+            { id: 'd14-2', text: 'Проверить кликабельность каждого перехода в прототипе Figma', tag: 'app', tagLabel: 'Приложение' }
+          ]
+        },
+        {
+          id: '2026-12-15', dateLabel: '15 дек', dow: 'Вт', dowIdx: 1, stage: 1, gymDay: true,
+          busy: 'Зал + пары до 20:30', free: 'Окно 13:30–17:15 (рутина)',
+          tasks: [
+            { id: 'd15-1', text: 'Загрузить все 20 расшифровок кастдевов в ИИ, вытащить паттерны, боли, инсайты и цитаты', tag: 'mkt', tagLabel: 'Маркетинг' },
+            { id: 'd15-2', text: 'Финальный прогон MVP с телефона перед завтрашней сдачей', tag: 'app', tagLabel: 'Приложение' }
+          ]
+        },
+        {
+          id: '2026-12-16', dateLabel: '16 дек', dow: 'Ср', dowIdx: 2, stage: 1, gymDay: true, ddl: '🔥 ПРИЛОЖЕНИЕ',
+          busy: 'Зал 8:30–10:30', free: '11:00–22:00',
+          tasks: [
+            { id: 'd16-1', text: 'СДАТЬ Приложение: работающий мобильный MVP + интерактивный прототип планируемых обновлений в Figma', tag: 'app', tagLabel: '🔥 ДДЛ' },
+            { id: 'd16-2', text: 'С 16:30 — свести единую базу анализа аудитории и конкурентов (общая для Брендинга и Маркетинга)', tag: 'brand', tagLabel: 'Фирстиль + Маркетинг' }
+          ]
+        },
+        {
+          id: '2026-12-17', dateLabel: '17 дек', dow: 'Чт', dowIdx: 3, stage: 2, gymDay: false,
+          busy: 'Пары 12:00–20:30', free: 'Утро 9:30–11:30',
+          tasks: [
+            { id: 'd17-1', text: 'Утро (9:30–11:30): оформить итоговый детальный отчет по Маркетингу (20 кастдевов + таблица конкурентов)', tag: 'mkt', tagLabel: 'Маркетинг' },
+            { id: 'd17-2', text: 'Накидать черновик платформы бренда (личность, ценности, миссия, суть)', tag: 'brand', tagLabel: 'Фирстиль' }
+          ]
+        },
+        {
+          id: '2026-12-18', dateLabel: '18 дек', dow: 'Пт', dowIdx: 4, stage: 2, gymDay: true,
+          busy: 'Зал + пары 15:20–18:00', free: '11:00–14:45 + 18:30–22:00',
+          tasks: [
+            { id: 'd18-1', text: 'Фирстиль (пп. 1–3): презентация платформы бренда + 3 гипотезы айдентики + выбор концепции', tag: 'brand', tagLabel: 'Фирстиль' },
+            { id: 'd18-2', text: 'Фирстиль (пп. 4, 5, 7): элементы стиля, проверка на носителях и UI Kit в Figma', tag: 'brand', tagLabel: 'Фирстиль' }
+          ]
+        },
+        {
+          id: '2026-12-19', dateLabel: '19 дек', dow: 'Сб', dowIdx: 5, stage: 2, gymDay: true,
+          busy: 'Зал 9:00–11:00', free: '11:30–22:00',
+          tasks: [
+            { id: 'd19-1', text: 'Фирстиль (п. 10): макеты шаблонов сайта (превью + контентные страницы) в Figma', tag: 'brand', tagLabel: 'Фирстиль' },
+            { id: 'd19-2', text: 'Фирстиль (пп. 6, 8, 9, 13): чистая верстка сайта + сверстанного стайл-гайда и публикация на GitHub Pages', tag: 'brand', tagLabel: 'Фирстиль' }
+          ]
+        },
+        {
+          id: '2026-12-20', dateLabel: '20 дек', dow: 'Вс', dowIdx: 6, stage: 2, gymDay: false,
+          busy: 'Свободный день', free: '10:00–22:00',
+          tasks: [
+            { id: 'd20-1', text: 'Фирстиль (пп. 14–16): собрать презентацию от 20 слайдов + вычитать орфографию и кириллическую типографику', tag: 'brand', tagLabel: 'Фирстиль' },
+            { id: 'd20-2', text: 'Фирстиль (пп. 11–12): записать 2 скринкаста (прототип в Figma + сайт в коде с адаптивами)', tag: 'brand', tagLabel: 'Фирстиль' },
+            { id: 'd20-3', text: 'Задел под Лендинг №4: зафиксировать DESIGN.md (визуал за 2 часа через анти-мудборд), паспорт артефакта, договор 1-го экрана и тексты 7–11 зон', tag: 'land', tagLabel: 'Лендинг №4' }
+          ]
+        },
+        {
+          id: '2026-12-21', dateLabel: '21 дек', dow: 'Пн', dowIdx: 0, stage: 2, gymDay: false, ddl: '⚠️ ВНУТР. ДДЛ',
+          busy: 'Пары 10:30–12:00', free: '12:30–22:00',
+          tasks: [
+            { id: 'd21-1', text: 'Финальная сверка всех 16 пунктов фирстиля и всех ссылок (GitHub, Pages, Figma, скринкасты)', tag: 'brand', tagLabel: 'Фирстиль' },
+            { id: 'd21-2', text: 'Финальная проверка отчета по Маркетингу — оба проекта полностью готовы к сдаче!', tag: 'mkt', tagLabel: 'Маркетинг' },
+            { id: 'd21-3', text: 'Лендинг №4: собрать мудборд/анти-мудборд, систему изображений и диегетический документ', tag: 'land', tagLabel: 'Лендинг №4' }
+          ]
+        },
+        {
+          id: '2026-12-22', dateLabel: '22 дек', dow: 'Вт', dowIdx: 1, stage: 3, gymDay: true, ddl: '🔥 ФИРСТИЛЬ + МКТ',
+          busy: 'Зал + пары до 20:30', free: 'Окно 13:30–17:15',
+          tasks: [
+            { id: 'd22-1', text: 'СДАТЬ Фирменный стиль + лендинг (все 16 пунктов)', tag: 'brand', tagLabel: '🔥 ДДЛ' },
+            { id: 'd22-2', text: 'СДАТЬ Маркетинг (20 кастдевов + конкуренты)', tag: 'mkt', tagLabel: '🔥 ДДЛ' },
+            { id: 'd22-3', text: 'Лендинг №4: написать 4 аудита, журнал 5 отсечений, карту ИИ-конвейера, кредиты и протокол бэкапа/снятия с публикации', tag: 'land', tagLabel: 'Лендинг №4' }
+          ]
+        },
+        {
+          id: '2026-12-23', dateLabel: '23 дек', dow: 'Ср', dowIdx: 2, stage: 3, gymDay: true, ddl: '🔥 ЛЕНДИНГ №4',
+          busy: 'Зал 8:30–10:30', free: '11:00–22:00',
+          tasks: [
+            { id: 'd23-1', text: 'Сверстать кодом Лендинг №4 (desktop + mobile, маркировка дизайн-фикции, действие/симуляция + безопасный шаг + отказ)', tag: 'land', tagLabel: 'Лендинг №4' },
+            { id: 'd23-2', text: 'Проверить a11y, ссылки, состояния в реальном браузере, сделать короткую презентацию и резервную копию', tag: 'land', tagLabel: 'Лендинг №4' },
+            { id: 'd23-3', text: 'Опубликовать публичный URL без авторизации и СДАТЬ Лендинг №4', tag: 'land', tagLabel: '🔥 ДДЛ' }
+          ]
+        },
+        {
+          id: '2026-12-24', dateLabel: '24 дек', dow: 'Чт', dowIdx: 3, stage: 3, gymDay: false,
+          busy: 'Пары 12:00–20:30', free: 'Утро 9:30–11:30',
+          tasks: [
+            { id: 'd24-1', text: 'Утро (9:30–11:30): спроектировать интерфейс и звуковую схему веб-синтезатора (Web Audio API / Tone.js)', tag: 'synth', tagLabel: 'Веб-синтезатор' }
+          ]
+        },
+        {
+          id: '2026-12-25', dateLabel: '25 дек', dow: 'Пт', dowIdx: 4, stage: 3, gymDay: true,
+          busy: 'Зал + пары 15:20–18:00', free: '11:00–14:45 + 18:30–22:00',
+          tasks: [
+            { id: 'd25-1', text: 'Сверстать интерфейс веб-синтезатора (клавиатура/пэды, крутилки, визуализация)', tag: 'synth', tagLabel: 'Веб-синтезатор' },
+            { id: 'd25-2', text: 'Подключить генерацию звука, осцилляторы, фильтры и пресеты', tag: 'synth', tagLabel: 'Веб-синтезатор' }
+          ]
+        },
+        {
+          id: '2026-12-26', dateLabel: '26 дек', dow: 'Сб', dowIdx: 5, stage: 3, gymDay: true, ddl: '🔥 СИНТЕЗАТОР',
+          busy: 'Зал 9:00–11:00', free: '11:30–20:00',
+          tasks: [
+            { id: 'd26-1', text: 'Тестирование звука и адаптива в реальном браузере, исправление багов', tag: 'synth', tagLabel: 'Веб-синтезатор' },
+            { id: 'd26-2', text: 'Деплой и СДАЧА веб-синтезатора — все дедлайны до сессии закрыты! 🎉', tag: 'synth', tagLabel: '🔥 ДДЛ' }
+          ]
+        }
+      ];
+
+      const DEFAULT_PROJECTS = [
+        {
+          id: 'p-app',
+          title: '1. Приложение (MVP + прототип Figma)',
+          deadline: '16 декабря',
+          priority1: true,
+          desc: 'Главный приоритет #1. Мобильный веб-MVP в коде для живых тестов + интерактивный прототип планируемых обновлений v2.0 в Figma.',
+          items: [
+            { id: 'pa-1', text: 'Зафиксировать финальный визуал и мини UI-кит (цвета, шрифт, карточки, статусы)' },
+            { id: 'pa-2', text: 'Отрисовать 5–6 чистовых экранов MVP в Figma (+ пустые состояния)' },
+            { id: 'pa-3', text: 'Поднять проект Next.js + Tailwind + Shadcn с дизайн-токенами' },
+            { id: 'pa-4', text: 'Настроить Supabase Auth («вечный» вход через cookies/middleware без вылетов)' },
+            { id: 'pa-5', text: 'Реализовать сохранение статей в профиле пользователя и хранение ошибок в БД' },
+            { id: 'pa-6', text: 'Сделать фоновую генерацию мини-игр (квизов) по ошибкам пользователя' },
+            { id: 'pa-7', text: 'Настроить PWA (иконка на экран) и уведомления-напоминания пройти мини-игру' },
+            { id: 'pa-8', text: 'Выложить на Vercel и провести тест на 2–3 реальных пользователях + починить баги' },
+            { id: 'pa-9', text: 'Собрать интерактивный прототип планируемых обновлений (v2.0) в Figma со всеми переходами' }
+          ]
+        },
+        {
+          id: 'p-brand',
+          title: '2. Фирменный стиль + лендинг (16 пунктов)',
+          deadline: '22 декабря (цель: 21 дек)',
+          desc: 'Полный чек-лист из 16 обязательных требований к сдаче.',
+          items: [
+            { id: 'pb-1', text: '1. Презентация платформы бренда (ЦА, конкуренты, преимущества, личность, ценности, миссия, суть)' },
+            { id: 'pb-2', text: '2. Презентация трех гипотез айдентики' },
+            { id: 'pb-3', text: '3. Концепция айдентики' },
+            { id: 'pb-4', text: '4. Презентация айдентики и элементов стиля' },
+            { id: 'pb-5', text: '5. Проверка стиля на носителях' },
+            { id: 'pb-6', text: '6. Ссылка на сверстанный стайл-гайд (лого, схемы, цвета, шрифты, графика, правила, фото, паттерн, носители)' },
+            { id: 'pb-7', text: '7. UI Kit' },
+            { id: 'pb-8', text: '8. Ссылка на опубликованное превью сайта на GitHub Pages (превью + несколько контентных страниц)' },
+            { id: 'pb-9', text: '9. Ссылка на репозиторий с актуальным кодом на GitHub' },
+            { id: 'pb-10', text: '10. Ссылка на Figma с макетами шаблонов' },
+            { id: 'pb-11', text: '11. Скринкаст прохода по прототипу сайта в Figma' },
+            { id: 'pb-12', text: '12. Скринкаст прохода по сайту в коде, показ адаптивов' },
+            { id: 'pb-13', text: '13. Качественно написанный код' },
+            { id: 'pb-14', text: '14. Презентация от 20 слайдов' },
+            { id: 'pb-15', text: '15. Последовательная структура подачи материала' },
+            { id: 'pb-16', text: '16. Вычитка: 0 грамматических/пунктуационных ошибок + правила кириллической типографики' }
+          ]
+        },
+        {
+          id: 'p-mkt',
+          title: '3. Маркетинг (20 кастдевов + конкуренты)',
+          deadline: '22 декабря (цель: 21 дек)',
+          hasCustdev: true,
+          desc: 'Общая исследовательская база с проектом по фирстилю. Уже проведено 2 из 20.',
+          items: [
+            { id: 'pm-1', text: 'Провести все 20 кастдевов (отмечай в счетчике выше)' },
+            { id: 'pm-2', text: 'Расшифровать записи и сделать детальную обработку (боли, паттерны, инсайты, цитаты)' },
+            { id: 'pm-3', text: 'Провести исследование конкурентов и свести в таблицу' },
+            { id: 'pm-4', text: 'Оформить итоговый отчет по маркетингу' }
+          ]
+        },
+        {
+          id: 'p-land',
+          title: '4. Лендинг № 4 (дизайн-фикция, кодом)',
+          deadline: '23 декабря',
+          desc: 'Переделать структуру, зафиксировать визуал через DESIGN.md и сверстать кодом.',
+          items: [
+            { id: 'pl-1', text: 'Публичный URL без авторизации; исправные desktop- и mobile-версии' },
+            { id: 'pl-2', text: 'Паспорт артефакта и краткая формула проекта' },
+            { id: 'pl-3', text: 'Ясный статус дизайн-фикции (маркировка вымышленных отзывов, документов и обещаний)' },
+            { id: 'pl-4', text: 'Ситуация прихода, адресат, его напряжение, возражения и сцена решения' },
+            { id: 'pl-5', text: 'Первый экран как договор (что, кому, при каких последствиях, какое действие)' },
+            { id: 'pl-6', text: 'Драматургия из 7–11 смысловых зон (обещание → доказательство → сопротивление → перелом → действие)' },
+            { id: 'pl-7', text: 'Карта доказательств и границ обещания + минимум 1 диегетический документ' },
+            { id: 'pl-8', text: 'Основное действие (с результатом/обозначенной симуляцией), безопасный шаг и доступный отказ' },
+            { id: 'pl-9', text: 'Визуальная конституция (DESIGN.md): изображения, типографика, сетка, ритм, движение, запреты + 1 обоснованное нарушение' },
+            { id: 'pl-10', text: 'Мудборд, анти-мудборд и цельная система изображений' },
+            { id: 'pl-11', text: 'Базовая доступность (a11y), проверка ссылок, состояний, адаптива в реальном браузере' },
+            { id: 'pl-12', text: 'Результаты 4 аудитов: необходимости, доверия, тела и производства' },
+            { id: 'pl-13', text: 'Журнал минимум 5 существенных отсечений (критерий и последствия)' },
+            { id: 'pl-14', text: 'Карта ИИ-конвейера и полномочий (или ручной протокол) + зона авторской ответственности' },
+            { id: 'pl-15', text: 'Источники, кредиты и происхождение материалов' },
+            { id: 'pl-16', text: 'Резервная копия текстов/медиа/настроек + перечень хрупкостей + способ снять с публикации' },
+            { id: 'pl-17', text: 'Короткая презентация (от закона артефакта через адресацию и систему к действующей странице)' }
+          ]
+        },
+        {
+          id: 'p-synth',
+          title: '5. Веб-синтезатор',
+          deadline: '26 декабря',
+          desc: 'Финальный рывок после сдачи всех лендингов.',
+          items: [
+            { id: 'ps-1', text: 'Продумать интерфейс и звуковую архитектуру (Web Audio API / Tone.js)' },
+            { id: 'ps-2', text: 'Сверстать интерфейс (клавиши/пэды, регуляторы, визуальный отклик)' },
+            { id: 'ps-3', text: 'Подключить генерацию звука, осцилляторы, фильтры и пресеты' },
+            { id: 'ps-4', text: 'Протестировать звук и адаптив в реальном браузере' },
+            { id: 'ps-5', text: 'Задеплоить и сдать проект' }
+          ]
+        },
+        {
+          id: 'p-essay',
+          title: '6. Эссе по истории искусств (фон)',
+          deadline: '7 декабря',
+          desc: 'Делаем фоново по 40–60 минут без выделения отдельных дней.',
+          items: [
+            { id: 'pe-1', text: 'Структура и тезисы' },
+            { id: 'pe-2', text: 'Написание текста' },
+            { id: 'pe-3', text: 'Вычитка и сдача' }
+          ]
+        },
+        {
+          id: 'p-article',
+          title: '7. Статья по истории искусств (фон)',
+          deadline: '12 декабря',
+          desc: 'Делаем фоново в утренние окна (чт) и по вечерам.',
+          items: [
+            { id: 'par-1', text: 'Тезисы, структура и подбор источников' },
+            { id: 'par-2', text: 'Черновик статьи' },
+            { id: 'par-3', text: 'Редактура и оформление' },
+            { id: 'par-4', text: 'Сдача статьи' }
+          ]
+        }
+      ];
+
+      function createDefaultState() {
+        return {
+          version: 3,
+          updatedAt: 0,
+          theme: 'dark',
+          activeTab: 'schedule',
+          selectedDate: ACTIVE_TODAY,
+          dayFilter: 'all',
+          checkedTasks: {},       // taskId -> true
+          customDayTasks: {},     // dateId -> [{id, text, tag, tagLabel}]
+          customProjItems: {},    // projId -> [{id, text}]
+          dayNotes: {},           // dateId -> string
+          habits: {},             // dateId -> { cn: bool, en: bool, gym: bool }
+          custdevs: [true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+          backlog: {
+            lec11: Array(11).fill(false),
+            lec10: Array(10).fill(false),
+            pres9: Array(9).fill(false)
+          }
+        };
+      }
+
+      // IndexedDB helper for dual persistence
+      function openDB() {
+        return new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) return reject(new Error('No IndexedDB'));
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveToIDB(data) {
+        try {
+          const db = await openDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).put(data, 'main');
+            tx.oncomplete = resolve;
+            tx.onerror = () => reject(tx.error);
+          });
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      async function loadFromIDB() {
+        try {
+          const db = await openDB();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const req = tx.objectStore(STORE_NAME).get('main');
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function mergeWithDefault(raw) {
+        const def = createDefaultState();
+        if (!raw || typeof raw !== 'object') return def;
+        return {
+          ...def,
+          ...raw,
+          checkedTasks: { ...def.checkedTasks, ...(raw.checkedTasks || {}) },
+          customDayTasks: { ...def.customDayTasks, ...(raw.customDayTasks || {}) },
+          customProjItems: { ...def.customProjItems, ...(raw.customProjItems || {}) },
+          dayNotes: { ...def.dayNotes, ...(raw.dayNotes || {}) },
+          habits: { ...def.habits, ...(raw.habits || {}) },
+          custdevs: Array.isArray(raw.custdevs) && raw.custdevs.length === 20 ? raw.custdevs : def.custdevs,
+          backlog: {
+            lec11: Array.isArray(raw.backlog?.lec11) && raw.backlog.lec11.length === 11 ? raw.backlog.lec11 : def.backlog.lec11,
+            lec10: Array.isArray(raw.backlog?.lec10) && raw.backlog.lec10.length === 10 ? raw.backlog.lec10 : def.backlog.lec10,
+            pres9: Array.isArray(raw.backlog?.pres9) && raw.backlog.pres9.length === 9 ? raw.backlog.pres9 : def.backlog.pres9
+          }
+        };
+      }
+
+      function loadSyncLS() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      let state = mergeWithDefault(loadSyncLS());
+
+      function updateSaveIndicator(ok) {
+        const pill = document.getElementById('savePill');
+        if (!pill) return;
+        const t = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        if (ok) {
+          pill.classList.remove('warn');
+          pill.textContent = `● Сохранено ${t}`;
+        } else {
+          pill.classList.add('warn');
+          pill.textContent = '⚠ Используй кнопку Бэкап';
+        }
+      }
+
+      function persistState() {
+        state.updatedAt = Date.now();
+        let lsOk = false;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          lsOk = true;
+        } catch (e) {
+          lsOk = false;
+        }
+        saveToIDB(state).then((idbOk) => {
+          updateSaveIndicator(lsOk || idbOk);
+        });
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        const btn = document.getElementById('themeBtn');
+        btn.textContent = state.theme === 'dark' ? '☀️ Светлая' : '🌙 Тёмная';
+      }
+
+      function getDayAllTasks(day) {
+        return [...day.tasks, ...(state.customDayTasks[day.id] || [])];
+      }
+
+      function getProjAllItems(proj) {
+        return [...proj.items, ...(state.customProjItems[proj.id] || [])];
+      }
+
+      function computeStats() {
+        let dayTotal = 0, dayDone = 0;
+        let cnDays = 0, enDays = 0, gymDone = 0, gymTotal = 0;
+
+        DEFAULT_DAYS.forEach(d => {
+          const tasks = getDayAllTasks(d);
+          dayTotal += tasks.length;
+          tasks.forEach(t => { if (state.checkedTasks[t.id]) dayDone++; });
+          const h = state.habits[d.id] || {};
+          if (h.cn) cnDays++;
+          if (h.en) enDays++;
+          if (d.gymDay) {
+            gymTotal++;
+            if (h.gym) gymDone++;
+          }
+        });
+
+        let projTotal = 0, projDone = 0;
+        DEFAULT_PROJECTS.forEach(p => {
+          const items = getProjAllItems(p);
+          projTotal += items.length;
+          items.forEach(it => { if (state.checkedTasks[it.id]) projDone++; });
+        });
+
+        const custdevDone = state.custdevs.filter(Boolean).length;
+        const dayPct = dayTotal ? Math.round((dayDone / dayTotal) * 100) : 0;
+        const projPct = projTotal ? Math.round((projDone / projTotal) * 100) : 0;
+
+        return { dayTotal, dayDone, dayPct, projTotal, projDone, projPct, custdevDone, cnDays, enDays, gymDone, gymTotal };
+      }
+
+      function renderSummary() {
+        const s = computeStats();
+        document.getElementById('summaryGrid').innerHTML = `
+          <div class="stat-card">
+            <div class="stat-label"><span>Задачи по дням</span><span>${s.dayPct}%</span></div>
+            <div class="stat-val">${s.dayDone} / ${s.dayTotal}</div>
+            <div class="progress-track"><div class="progress-fill" style="width:${s.dayPct}%"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><span>Чек-листы 7 проектов</span><span>${s.projPct}%</span></div>
+            <div class="stat-val">${s.projDone} / ${s.projTotal}</div>
+            <div class="progress-track"><div class="progress-fill" style="width:${s.projPct}%"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><span>Кастдевы (цель 20)</span><span>${Math.round((s.custdevDone/20)*100)}%</span></div>
+            <div class="stat-val">${s.custdevDone} / 20</div>
+            <div class="progress-track"><div class="progress-fill" style="width:${(s.custdevDone/20)*100}%"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><span>Языки и зал</span><span>22 дня</span></div>
+            <div class="stat-val" style="font-size:17px;margin-top:8px;">🇨🇳 ${s.cnDays} • 🇬🇧 ${s.enDays} • 🏋️ ${s.gymDone}/${s.gymTotal}</div>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">40 мин Кит + 40 мин Англ в день</div>
+          </div>
+        `;
+      }
+
+      function renderTimetable() {
+        const selectedDayObj = DEFAULT_DAYS.find(d => d.id === state.selectedDate) || DEFAULT_DAYS[0];
+        const selectedDow = selectedDayObj.dowIdx;
+
+        let html = `<div style="display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-dim);font-weight:700;">Время</div>`;
+        WEEK_SCHEDULE.forEach(col => {
+          const modeClass = col.mode === 'deep' ? 'mode-deep' : col.mode === 'half' ? 'mode-half' : 'mode-survive';
+          html += `
+            <div class="tt-head ${col.dow === selectedDow ? 'selected' : ''}" data-pick-dow="${col.dow}">
+              <div class="dow">${col.label}</div>
+              <div class="mode ${modeClass}">${col.modeText}</div>
+              <div style="font-size:10.5px;color:var(--text-muted);margin-top:4px;">${col.freeSummary}</div>
+            </div>
+          `;
+        });
+
+        // Time axis 08:00 - 23:00 (40px per hour)
+        html += `<div class="time-axis">`;
+        for (let h = 8; h <= 22; h++) {
+          const top = (h - 8) * 40;
+          html += `<div class="time-mark" style="top:${top}px">${String(h).padStart(2, '0')}:00</div>`;
+        }
+        html += `</div>`;
+
+        WEEK_SCHEDULE.forEach(col => {
+          html += `<div class="day-col">`;
+          col.slots.forEach(sl => {
+            const top = (sl.start - 8) * 40;
+            const height = Math.max(24, (sl.end - sl.start) * 40 - 2);
+            const cls = sl.type === 'class' ? 'slot-class'
+              : sl.type === 'gym' ? 'slot-gym'
+              : sl.type === 'free' ? 'slot-free'
+              : sl.type === 'light' ? 'slot-light'
+              : 'slot-lang';
+            html += `
+              <div class="slot ${cls}" style="top:${top}px;height:${height}px;">
+                <strong>${esc(sl.title)}</strong>
+                ${height >= 36 ? `<span>${esc(sl.sub)}</span>` : ''}
+              </div>
+            `;
+          });
+          html += `</div>`;
+        });
+
+        document.getElementById('timetable').innerHTML = html;
+
+        // Date strip
+        document.getElementById('dateStrip').innerHTML = DEFAULT_DAYS.map(d => {
+          const tasks = getDayAllTasks(d);
+          const done = tasks.filter(t => state.checkedTasks[t.id]).length;
+          return `
+            <button type="button" class="date-chip ${d.id === state.selectedDate ? 'active' : ''} ${d.ddl ? 'has-ddl' : ''}" data-select-date="${d.id}">
+              <div class="dc-num">${d.dateLabel.split(' ')[0]}</div>
+              <div class="dc-dow">${d.dow} • ${done}/${tasks.length}</div>
+            </button>
+          `;
+        }).join('');
+
+        document.getElementById('selectedDayCard').innerHTML = buildDayCardHTML(selectedDayObj);
+      }
+
+      function buildDayCardHTML(day) {
+        const tasks = getDayAllTasks(day);
+        const doneCount = tasks.filter(t => state.checkedTasks[t.id]).length;
+        const h = state.habits[day.id] || {};
+        const isToday = day.id === ACTIVE_TODAY;
+        const noteVal = state.dayNotes[day.id] || '';
+
+        return `
+          <article class="day-card ${isToday ? 'today' : ''}" data-day-id="${day.id}">
+            <div class="day-card-head">
+              <div>
+                <div class="day-title">
+                  <span>${day.dateLabel} (${day.dow})</span>
+                  ${isToday ? '<span class="badge badge-today">Сегодня</span>' : ''}
+                  ${day.ddl ? `<span class="badge badge-ddl">${esc(day.ddl)}</span>` : ''}
+                </div>
+                <div class="day-sub">
+                  <span class="badge badge-busy">${esc(day.busy)}</span>
+                  <span class="badge badge-window">Свободно: ${esc(day.free)}</span>
+                </div>
+              </div>
+              <span style="font-size:12.5px;font-weight:700;color:var(--text-muted);">${doneCount}/${tasks.length}</span>
+            </div>
+
+            <div class="habits-row">
+              <button type="button" class="habit-chip ${h.cn ? 'done' : ''}" data-habit="${day.id}:cn">
+                ${h.cn ? '✓' : '○'} 🇨🇳 Китайский 40м
+              </button>
+              <button type="button" class="habit-chip ${h.en ? 'done' : ''}" data-habit="${day.id}:en">
+                ${h.en ? '✓' : '○'} 🇬🇧 Английский 40м
+              </button>
+              ${day.gymDay ? `
+                <button type="button" class="habit-chip ${h.gym ? 'done' : ''}" data-habit="${day.id}:gym">
+                  ${h.gym ? '✓' : '○'} 🏋️ Зал
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="task-list">
+              ${tasks.map(t => {
+                const checked = !!state.checkedTasks[t.id];
+                const isCustom = t.id.startsWith('custom-');
+                return `
+                  <div class="task-row ${checked ? 'done' : ''}">
+                    <input class="chk" type="checkbox" ${checked ? 'checked' : ''} data-toggle-task="${esc(t.id)}" />
+                    <div class="task-body">
+                      <div class="task-text">${esc(t.text)}</div>
+                      <div class="task-meta">
+                        <span class="tag tag-${t.tag || 'art'}">${esc(t.tagLabel || 'Задача')}</span>
+                      </div>
+                    </div>
+                    ${isCustom ? `<button type="button" class="del-btn" title="Удалить" data-del-day-task="${day.id}:${esc(t.id)}">×</button>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <form class="add-task-row" data-add-day-task="${day.id}">
+              <input class="input" type="text" placeholder="+ Добавить задачу на ${day.dateLabel}..." />
+              <button class="btn btn-sm" type="submit">Добавить</button>
+            </form>
+
+            <textarea class="note-box" data-day-note="${day.id}" placeholder="Заметка на день (мысли, ссылки, что перенести)...">${esc(noteVal)}</textarea>
+          </article>
+        `;
+      }
+
+      function renderDaysTab() {
+        const filters = [
+          { id: 'all', label: 'Все дни (5–26 дек)' },
+          { id: 'today', label: 'Сегодня и дальше' },
+          { id: 'stage1', label: 'Этап 1: Приложение (5–16)' },
+          { id: 'stage2', label: 'Этап 2: Фирстиль + Маркетинг (17–21)' },
+          { id: 'stage3', label: 'Этап 3: Лендинг + Синтезатор (22–26)' },
+          { id: 'undone', label: 'С незавершёнными' }
+        ];
+        document.getElementById('dayFilters').innerHTML = filters.map(f => `
+          <button type="button" class="pill ${state.dayFilter === f.id ? 'active' : ''}" data-day-filter="${f.id}">${f.label}</button>
+        `).join('');
+
+        let list = DEFAULT_DAYS;
+        if (state.dayFilter === 'today') list = list.filter(d => d.id >= ACTIVE_TODAY);
+        else if (state.dayFilter === 'stage1') list = list.filter(d => d.stage === 1);
+        else if (state.dayFilter === 'stage2') list = list.filter(d => d.stage === 2);
+        else if (state.dayFilter === 'stage3') list = list.filter(d => d.stage === 3);
+        else if (state.dayFilter === 'undone') {
+          list = list.filter(d => getDayAllTasks(d).some(t => !state.checkedTasks[t.id]));
+        }
+
+        document.getElementById('daysGrid').innerHTML = list.length
+          ? list.map(buildDayCardHTML).join('')
+          : `<div class="stat-card" style="grid-column:1/-1;text-align:center;padding:30px;">Все задачи по этому фильтру выполнены! 🎉</div>`;
+      }
+
+      function renderProjectsTab() {
+        const custDone = state.custdevs.filter(Boolean).length;
+        document.getElementById('projectsGrid').innerHTML = DEFAULT_PROJECTS.map(p => {
+          const items = getProjAllItems(p);
+          const done = items.filter(it => state.checkedTasks[it.id]).length;
+          const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+
+          return `
+            <section class="project-card ${p.priority1 ? 'priority-1' : ''}">
+              <div class="proj-head">
+                <div>
+                  <h2>${esc(p.title)}</h2>
+                  <p class="proj-desc" style="margin-top:3px;">${esc(p.desc)}</p>
+                </div>
+                <span class="badge badge-ddl">ДДЛ: ${esc(p.deadline)}</span>
+              </div>
+
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);">
+                  <span>Готово: ${done} из ${items.length}</span>
+                  <strong>${pct}%</strong>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+              </div>
+
+              ${p.hasCustdev ? `
+                <div class="custdev-box">
+                  <div class="custdev-top">
+                    <strong style="font-size:13.5px;">Счетчик кастдевов: ${custDone} / 20</strong>
+                    <div style="display:flex;gap:6px;">
+                      <button type="button" class="btn btn-sm" data-cust-step="-1">−1</button>
+                      <button type="button" class="btn btn-sm btn-accent" data-cust-step="1">+1</button>
+                    </div>
+                  </div>
+                  <div class="dots-20">
+                    ${state.custdevs.map((v, i) => `
+                      <button type="button" class="dot-btn ${v ? 'filled' : ''}" data-cust-dot="${i}">${i + 1}</button>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <div class="task-list">
+                ${items.map(it => {
+                  const checked = !!state.checkedTasks[it.id];
+                  const isCustom = it.id.startsWith('cproj-');
+                  return `
+                    <div class="task-row ${checked ? 'done' : ''}">
+                      <input class="chk" type="checkbox" ${checked ? 'checked' : ''} data-toggle-task="${esc(it.id)}" />
+                      <div class="task-body"><div class="task-text">${esc(it.text)}</div></div>
+                      ${isCustom ? `<button type="button" class="del-btn" data-del-proj-item="${p.id}:${esc(it.id)}">×</button>` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <form class="add-task-row" data-add-proj-item="${p.id}">
+                <input class="input" type="text" placeholder="+ Добавить пункт в чек-лист..." />
+                <button class="btn btn-sm" type="submit">Добавить</button>
+              </form>
+            </section>
+          `;
+        }).join('');
+      }
+
+      function renderBacklogTab() {
+        const groups = [
+          { key: 'lec11', title: '11 непросмотренных лекций (по 3 ч)', sub: 'Без дедлайна • можно включать фоном на 1.5–2x в дороге' },
+          { key: 'lec10', title: '10 непросмотренных лекций (по 3 ч)', sub: 'Без дедлайна • на паузе до 27 декабря или фоном' },
+          { key: 'pres9', title: '9 презентаций на конспект', sub: 'Опционально • отмечай по мере изучения' }
+        ];
+
+        document.getElementById('backlogGrid').innerHTML = groups.map(g => {
+          const arr = state.backlog[g.key];
+          const done = arr.filter(Boolean).length;
+          const pct = Math.round((done / arr.length) * 100);
+          return `
+            <div class="project-card">
+              <div>
+                <h2 style="font-size:15.5px;font-weight:800;">${g.title}</h2>
+                <p class="proj-desc" style="margin-top:3px;">${g.sub}</p>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);">
+                  <span>Изучено: ${done} / ${arr.length}</span>
+                  <strong>${pct}%</strong>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+              </div>
+              <div class="num-grid">
+                ${arr.map((v, idx) => `
+                  <button type="button" class="num-tile ${v ? 'done' : ''}" data-backlog="${g.key}:${idx}">${idx + 1}</button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderActiveTab() {
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+        });
+        document.querySelectorAll('.view').forEach(v => {
+          v.classList.toggle('active', v.id === `view-${state.activeTab}`);
+        });
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderActiveTab();
+        renderSummary();
+        renderTimetable();
+        renderDaysTab();
+        renderProjectsTab();
+        renderBacklogTab();
+      }
+
+      function downloadJSON() {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `study-planner-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Файл бэкапа скачан ✓');
+      }
+
+      // Global event delegation
+      document.addEventListener('click', (e) => {
+        const tabBtn = e.target.closest('[data-tab]');
+        if (tabBtn) {
+          state.activeTab = tabBtn.dataset.tab;
+          persistState();
+          renderActiveTab();
+          return;
+        }
+
+        const pickDow = e.target.closest('[data-pick-dow]');
+        if (pickDow) {
+          const dow = Number(pickDow.dataset.pickDow);
+          const match = DEFAULT_DAYS.find(d => d.dowIdx === dow && d.id >= ACTIVE_TODAY) || DEFAULT_DAYS.find(d => d.dowIdx === dow);
+          if (match) {
+            state.selectedDate = match.id;
+            persistState();
+            renderTimetable();
+          }
+          return;
+        }
+
+        const selDate = e.target.closest('[data-select-date]');
+        if (selDate) {
+          state.selectedDate = selDate.dataset.selectDate;
+          persistState();
+          renderTimetable();
+          return;
+        }
+
+        const filterBtn = e.target.closest('[data-day-filter]');
+        if (filterBtn) {
+          state.dayFilter = filterBtn.dataset.dayFilter;
+          persistState();
+          renderDaysTab();
+          return;
+        }
+
+        const habitBtn = e.target.closest('[data-habit]');
+        if (habitBtn) {
+          const [dateId, key] = habitBtn.dataset.habit.split(':');
+          if (!state.habits[dateId]) state.habits[dateId] = {};
+          state.habits[dateId][key] = !state.habits[dateId][key];
+          persistState();
+          renderSummary();
+          renderTimetable();
+          renderDaysTab();
+          return;
+        }
+
+        const delDay = e.target.closest('[data-del-day-task]');
+        if (delDay) {
+          const [dateId, taskId] = delDay.dataset.delDayTask.split(':');
+          state.customDayTasks[dateId] = (state.customDayTasks[dateId] || []).filter(t => t.id !== taskId);
+          delete state.checkedTasks[taskId];
+          persistState();
+          renderAll();
+          return;
+        }
+
+        const delProj = e.target.closest('[data-del-proj-item]');
+        if (delProj) {
+          const [projId, itemId] = delProj.dataset.delProjItem.split(':');
+          state.customProjItems[projId] = (state.customProjItems[projId] || []).filter(i => i.id !== itemId);
+          delete state.checkedTasks[itemId];
+          persistState();
+          renderAll();
+          return;
+        }
+
+        const custDot = e.target.closest('[data-cust-dot]');
+        if (custDot) {
+          const idx = Number(custDot.dataset.custDot);
+          state.custdevs[idx] = !state.custdevs[idx];
+          persistState();
+          renderSummary();
+          renderProjectsTab();
+          return;
+        }
+
+        const custStep = e.target.closest('[data-cust-step]');
+        if (custStep) {
+          const delta = Number(custStep.dataset.custStep);
+          const count = state.custdevs.filter(Boolean).length;
+          const next = Math.max(0, Math.min(20, count + delta));
+          state.custdevs = Array.from({ length: 20 }, (_, i) => i < next);
+          persistState();
+          renderSummary();
+          renderProjectsTab();
+          return;
+        }
+
+        const backlogBtn = e.target.closest('[data-backlog]');
+        if (backlogBtn) {
+          const [key, idxStr] = backlogBtn.dataset.backlog.split(':');
+          const idx = Number(idxStr);
+          state.backlog[key][idx] = !state.backlog[key][idx];
+          persistState();
+          renderBacklogTab();
+          return;
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        const chk = e.target.closest('[data-toggle-task]');
+        if (chk) {
+          const id = chk.dataset.toggleTask;
+          if (chk.checked) state.checkedTasks[id] = true;
+          else delete state.checkedTasks[id];
+          persistState();
+          renderSummary();
+          renderTimetable();
+          renderDaysTab();
+          renderProjectsTab();
+        }
+      });
+
+      document.addEventListener('submit', (e) => {
+        const dayForm = e.target.closest('[data-add-day-task]');
+        if (dayForm) {
+          e.preventDefault();
+          const dateId = dayForm.dataset.addDayTask;
+          const input = dayForm.querySelector('input');
+          const text = input.value.trim();
+          if (!text) return;
+          if (!state.customDayTasks[dateId]) state.customDayTasks[dateId] = [];
+          state.customDayTasks[dateId].push({
+            id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            text,
+            tag: 'app',
+            tagLabel: 'Своя задача'
+          });
+          input.value = '';
+          persistState();
+          renderAll();
+          showToast('Задача добавлена ✓');
+          return;
+        }
+
+        const projForm = e.target.closest('[data-add-proj-item]');
+        if (projForm) {
+          e.preventDefault();
+          const projId = projForm.dataset.addProjItem;
+          const input = projForm.querySelector('input');
+          const text = input.value.trim();
+          if (!text) return;
+          if (!state.customProjItems[projId]) state.customProjItems[projId] = [];
+          state.customProjItems[projId].push({
+            id: `cproj-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            text
+          });
+          input.value = '';
+          persistState();
+          renderAll();
+          showToast('Пункт добавлен ✓');
+        }
+      });
+
+      let noteTimer = null;
+      document.addEventListener('input', (e) => {
+        const noteEl = e.target.closest('[data-day-note]');
+        if (noteEl) {
+          const dateId = noteEl.dataset.dayNote;
+          state.dayNotes[dateId] = noteEl.value;
+          clearTimeout(noteTimer);
+          noteTimer = setTimeout(() => {
+            persistState();
+            // Keep twin textareas synced across tabs without losing focus
+            document.querySelectorAll(`[data-day-note="${dateId}"]`).forEach(el => {
+              if (el !== noteEl) el.value = noteEl.value;
+            });
+          }, 250);
+        }
+      });
+
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        persistState();
+        applyTheme();
+      });
+
+      document.getElementById('exportQuickBtn').addEventListener('click', downloadJSON);
+      document.getElementById('exportJsonBtn').addEventListener('click', downloadJSON);
+
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            state = mergeWithDefault(parsed);
+            persistState();
+            renderAll();
+            showToast('Прогресс восстановлен из файла ✓');
+          } catch (err) {
+            showToast('Ошибка: файл поврежден');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('copyCodeBtn').addEventListener('click', async () => {
+        const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+        const ta = document.getElementById('syncTextArea');
+        ta.value = code;
+        try {
+          await navigator.clipboard.writeText(code);
+          showToast('Код прогресса скопирован ✓');
+        } catch (e) {
+          ta.select();
+          showToast('Код показан в поле ниже — скопируй его');
+        }
+      });
+
+      document.getElementById('pasteCodeBtn').addEventListener('click', () => {
+        const raw = document.getElementById('syncTextArea').value.trim();
+        if (!raw) { showToast('Сначала вставь код в поле ниже'); return; }
+        try {
+          let parsed;
+          if (raw.startsWith('{')) parsed = JSON.parse(raw);
+          else parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+          state = mergeWithDefault(parsed);
+          persistState();
+          renderAll();
+          showToast('Прогресс перенесён ✓');
+        } catch (e) {
+          showToast('Неверный формат кода');
+        }
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        if (!confirm('Точно сбросить все отметки и заметки?')) return;
+        state = createDefaultState();
+        persistState();
+        renderAll();
+        showToast('Прогресс сброшен');
+      });
+
+      // Boot: initial render + check IndexedDB for newer state
+      renderAll();
+      loadFromIDB().then((idbData) => {
+        if (idbData && (!state.updatedAt || (idbData.updatedAt && idbData.updatedAt > state.updatedAt))) {
+          state = mergeWithDefault(idbData);
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+          renderAll();
+        }
+        updateSaveIndicator(true);
+      });
+    })();
+  </script>
+</body>
+</html>
